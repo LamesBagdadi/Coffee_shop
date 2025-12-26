@@ -20,8 +20,8 @@ padding: 0;
     font-family: "CairoLocal","Cairo";
 }
 img{
-    max-width: 100%;
-    display: block;
+    /* max-width: 100%; */
+    /* display: block; */
 }
 a{
     text-decoration: none;
@@ -66,7 +66,7 @@ body{
   width:min(1180px, calc(100% - 32px));
   margin:0 auto;
 }
-
+ 
 /* this is navbar layout to ber car rent in right and the linksDiv in the 
 
 
