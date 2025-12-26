@@ -1,0 +1,179 @@
+/* Cards (cars list / latest cars / car details) */
+.cards{
+    grid-template-columns: repeat(3, 1fr);
+   
+}
+.card{
+  background: rgba(18,26,51,.72);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  overflow:hidden;
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 24px 65px rgba(0,0,0,.55);
+}
+/* the defference between this and the hover 
+that when using the keyboard with Tap it will also show the effect */
+.card:focus-within{
+  transform: translateY(-6px);
+  box-shadow:
+    0 24px 65px rgba(0,0,0,.55),
+    0 0 0 1px rgba(255,255,255,.06);
+}
+/* this is for the image container inside the card */
+.card-img{
+  height:190px;
+  /* overflow:hidden; */
+  background:#000;
+  border-bottom:1px solid var(--border);
+}
+.card-img img{
+  width:100%;
+  height:100%;
+  /* this makes sure the image covers the its parent container without distortion */
+  object-fit:cover;
+  transition: transform .4s ease;
+}
+/* scale image on card hover = zoom  */
+.card:hover .card-img img{
+  transform: scale(1.08);
+}
+.card-body{padding:14px 14px 16px}
+.card-title{
+  margin:0 0 8px;
+  font-size:16px;
+  font-weight:950;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+}
+.badge{
+  font-size:12px;
+  padding:6px 10px;
+  border-radius: 999px;
+  border:1px solid var(--border);
+  color: var(--muted);
+  background: rgba(255,255,255,.03);
+}
+.meta{
+  margin:10px 0 12px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  color: var(--muted);
+  font-size:13px;
+}
+.meta span{
+  border:1px solid var(--border);
+  padding:6px 10px;
+  border-radius:999px;
+  background: rgba(255,255,255,.03);
+}
+.price{
+  font-size:18px;
+  font-weight:950;
+  margin:0 0 12px;
+}
+.price small{
+  font-size:12px;
+  color: var(--muted);
+  font-weight:800;
+}
+.card-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+/* responsive for cards grid */
+@media (max-width: 980px){
+  .cards{grid-template-columns: repeat(2, 1fr)}
+}
+@media (max-width: 560px){
+  .cards{grid-template-columns:1fr}
+}
+/* ###################################################################### */
+/* flipping the cards */
+/* gives the 3D depth  */
+.card-flip{
+  perspective: 1000px;
+}
+.card-flip .card-inner{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .65s 
+  /* x1 and x2 → control the time progression (0 = start, 1 = end).
+y1 and y2 → control the speed/progress (0 = start, 1 = end). */
+  cubic-bezier(.2,.8,.2,1);
+ /*  (x1, y1, x2, y2)*/
+}
+.card-flip .card-face{
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+
+  display:flex;
+  flex-direction:column;
+}
+.card-flip .card-front{
+  position: relative;
+}
+.card-flip .card-back{
+  transform: rotateY(180deg);
+  padding: 16px;
+  background:
+    radial-gradient(700px 280px at 20% 10%, rgba(0,193,148,.10), transparent 60%),
+    radial-gradient(650px 260px at 86% 22%, rgba(180,134,66,.12), transparent 55%),
+    rgba(18,26,51,.82);
+  gap: 10px;
+  text-align: center;
+}
+.card-flip .card-back-head{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  margin-bottom: 4px;
+}
+
+.card-flip .card-back .card-title{
+  justify-content:center;
+  flex-wrap:wrap;
+  text-align:center;
+}
+
+.card-flip .card-back .meta{
+  justify-content:center;
+  margin: 0;
+}
+.card-flip .card-brief{
+  margin: 0;
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-flip .card-back .price{
+  margin: 6px 0 0;
+  text-align:center;
+}
+
+.card-flip .card-back .card-actions{
+  margin-top: auto;
+  justify-content:center;
+}
+.card-flip:hover .card-inner,
+.card-flip:focus-within .card-inner{
+  transform: rotateY(180deg);
+}
+/* the hardest section */

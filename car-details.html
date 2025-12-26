@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تفاصيل السيارة</title>
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/car-details.css" />
+  <script defer src="js/common.js"></script>
+  <script defer src="js/car-details.js"></script>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container  nav-center">
+
+    <!-- Logo -->
+    <a class="brand" href="index.html">
+      Car<span>Rent</span>
+    </a>
+
+    <!-- Center Links -->
+    <nav class="nav-links">
+      <a href="cars.html">سياراتنا</a>
+      <a href="about.html">عنا</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+
+    <!-- Sign in -->
+    <div class=" signin">
+      <button class="btn"> انظر هنا </button>
+      <div class="signin-menu">
+        <a href="sign-in.html">تسجيل الدخول</a>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+
+<main class="container">
+  <section class="section">
+    <!-- this is the car details section image and info -->
+    <div class="grid car-details-grid">
+      <div class="card card--flush">
+        <div class="card-img"><img id="carImage" src="img/corolla.webp" alt="Car"></div>
+        <div class="card-body">
+          <div class="card-title"><span id="carTitle">—</span><span class="badge" id="carCategory">—</span></div>
+          <div class="meta"><span id="carMetaTransmission">—</span><span id="carMetaFuel">—</span><span id="carMetaSeats">—</span></div>
+          <div class="price"><span id="carPrice">—</span><small>د.ل / يوم</small></div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2 class="section-title">المواصفات</h2>
+        <div class="form-grid">
+          <div>
+            <label>الموديل</label>
+            <input id="specModel" value="" readonly>
+          </div>
+          <div>
+            <label>السعر/اليوم</label>
+            <input id="specPrice" value="" readonly>
+          </div>
+          <div>
+            <label>نوع القير</label>
+            <input id="specTransmission" value="" readonly>
+          </div>
+          <div>
+            <label>عدد المقاعد</label>
+            <input id="specSeats" value="" readonly>
+          </div>
+          <div class="grid-span-full">
+            <label>الوصف</label>
+            <textarea id="specDescription" readonly></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a class="btn btn-primary" id="bookNowLink" href="booking.html">احجز الآن</a>
+          <a class="btn" href="cars.html">رجوع</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- this is the car location section where
+     using car-map class -->
+    <div class="grid car-map">
+      <div class="form-card is-hidden" id="carLocationCard">
+        <h2 class="section-title">موقع السيارة</h2>
+        <iframe id="carLocationMap" class="map-embed" title="موقع السيارة" loading="lazy"></iframe>
+        <div class="form-actions">
+          <a class="btn" id="carLocationLink" href="#" target="_blank" rel="noopener noreferrer">فتح في Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+        <div class="container">© 2025 تأجير السيارات</div>
+    <div  class="container" id="FooterAuthor">تم انشاءه بواسطة عبدالرؤوف وانس واصيل</div>
+  </footer>
+</main>
+</body>
+</html>

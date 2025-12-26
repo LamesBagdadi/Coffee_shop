@@ -1,0 +1,51 @@
+.contact-title{margin:0 0 12px;}
+.contact-layout{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  align-items:flex-start;
+
+
+}
+/* flex shrink and grow  for field inputs*/
+.contact-col-form{flex:1 1 520px;}
+/* for  contact and the map   */
+.contact-col-side{flex:1 1 360px;}
+.contact-stack{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:16px;
+}
+/* textarea */
+.contact-grid-full{grid-column:1/-1;}
+
+
+.contact-social{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  flex-direction: row;
+  align-items: flex-start;
+}
+.numphon{
+  display:flex;
+  flex-direction: column;
+
+  justify-content: space-between;
+  gap:25px;
+  margin-bottom: 18px;
+}
+.contact-map iframe{
+  border:0;
+  width:100%;
+  height:100%;
+  border-radius: var(--radius);
+}
+.subtitle{
+    margin:0 0 20px;
+    
+}
+/* ########################################################## */
+
+
+ 

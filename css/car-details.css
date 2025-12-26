@@ -1,0 +1,20 @@
+.car-details-grid{
+  grid-template-columns: 1fr 1fr;
+  gap:16px;
+}
+.car-map{
+
+  margin-top:30px;
+
+}
+
+/* this is marging for the section  */
+.section-title{margin:0 0 12px}
+
+/* this for textarea spanning full grid columns */
+.grid-span-full{grid-column:1/-1}
+@media (max-width: 980px){
+  .car-details-grid{
+    grid-template-columns: 1fr;
+  }
+}

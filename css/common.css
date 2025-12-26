@@ -1,0 +1,244 @@
+/* here is the navbar and the footer for the entire project and there is the buttons style */
+/* these are varibles that can be shared across the whole project */
+:root{
+  --bg:#0b1020;
+  --panel:#121a33;
+  --panel2:#0f1630;
+  --text:#eaf0ff;
+  --muted:#8ea0c6;
+  --accent:#00c194;
+  --gold:#b48642;
+  --border:rgba(255,255,255,.10);
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+  --radius:18px;
+}
+/* reset */
+*{
+    margin: 0;
+padding: 0;
+    box-sizing:border-box;
+    font-family: "CairoLocal","Cairo";
+}
+img{
+    max-width: 100%;
+    display: block;
+}
+a{
+    text-decoration: none;
+    color: inherit;
+}
+/* ######################################## */
+/* body */
+body{
+    direction: rtl;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: 
+        radial-gradient(1200px 600px at 12% 12%, rgba(0,193,148,.18), transparent 55%),
+    radial-gradient(900px 500px at 88% 18%, rgba(180,134,66,.18), transparent 55%),
+    var(--bg) ;
+
+
+}
+/* ######################################## */
+/* NavBar */
+.navbar{
+    position: sticky;
+    top:0;
+    z-index:100;
+    backdrop-filter: blur(12px);
+    background: rgba(11,16,32,.72);
+    border-bottom:1px solid var(--border);
+    
+}
+/* .navInside{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:14px 0;
+
+} */
+/* this Container is for the main content to be centered and have a width  suitable with all screens so it will choose the min value between the two */
+ .container{
+  width:min(1180px, calc(100% - 32px));
+  margin:0 auto;
+}
+
+/* this is navbar layout to ber car rent in right and the linksDiv in the 
+
+
+and the sign in the right  */
+.nav-center{
+  display: grid;
+  grid-template-columns: auto  1fr auto;
+    align-items: center;
+    gap:14px;
+    padding:14px 0;
+  
+}
+/* Logo text "Car Rent" */
+.brand{
+     display:flex;
+     align-items:center;
+     gap:10px;
+    font-size:22px;
+    font-weight:950;
+    letter-spacing:.6px;
+
+}
+/* Logo span "Rent" */
+.brand span{
+    color: var(--accent);
+}
+/* middle Links div */
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+justify-content:center;
+}
+/* links in the middle */
+.nav-links a{
+      padding:10px 12px;
+    border-radius:14px;
+    color: var(--muted);
+      border:1px solid transparent;
+    transition:.2s ease;
+
+}
+.nav-links a:hover{
+   background: rgba(255,255,255,.03);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+/* sign in Container */
+.signin{
+    display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  position: relative;
+}
+/* Dropdown */
+.signin-menu{
+ position:absolute;
+  top:120%;
+  right:0;
+  min-width:160px;
+  background: rgba(18,26,51,.95);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow: var(--shadow);
+
+  visibility:hidden;
+  transform: translateY(8px);
+  transition:.25s ease;
+  overflow:hidden;
+  z-index:999;
+}
+/* display: block allows the entire padded area to be clickable, making the dropdown easier to use. */
+.signin-menu a{
+  display:block;
+  padding:10px 14px;
+  font-size:14px;
+  color: var(--text);
+}
+.signin-menu a:hover{
+  background: rgba(255,255,255,.06);
+}
+.signin:hover .signin-menu{
+
+  visibility:visible;
+  transform: translateY(0);
+}
+/* ######################################## */
+/* all buttons Layout ####################################### */
+.btn{
+  /* display:inline-flex; */
+  /*
+  align-items:center;
+  justify-content:center;
+  */
+  display: inline-block;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background-color: rgba(255,255,255,.03);
+  color: var(--text);
+  cursor:pointer;
+  font-weight:800;
+  /* when hovering animation it will change the background color and box shadow  and  it will be transform */
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.btn:hover{
+  transform: translateY(-2px);
+  background-color: rgba(255,255,255,.05);
+  box-shadow:
+    0 16px 45px rgba(0,0,0,.35),
+    0 0 0 1px rgba(255,255,255,.06);
+}
+.btn-primary{
+  background: linear-gradient(135deg, rgba(0,193,148,.95), rgba(0,193,148,.60));
+  border-color: rgba(0,193,148,.35);
+}
+.btn-gold{
+  background: linear-gradient(135deg, rgba(180,134,66,.95), rgba(180,134,66,.55));
+  border-color: rgba(180,134,66,.35);
+}
+.btn-primary:hover{
+ 
+    background: linear-gradient(135deg, var(--bg), rgba(0,193,148,.75));
+
+}
+.btn-gold:hover{
+ 
+    background: linear-gradient(135deg, var(--bg), rgba(180,134,66,.75));
+
+}
+/* ###################################################################### */
+/* Footer ####################################### */
+.footer{
+  border-top:1px solid var(--border);
+  padding:18px 10px;
+  color: var(--muted);
+  font-size:13px;
+  display:flex;
+  justify-content: space-between;
+   transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.footer:hover{
+  background: rgba(255,255,255,.03);
+  box-shadow:
+    0 16px 45px rgba(0,0,0,.25),
+    0 0 0 1px rgba(255,255,255,.06);
+    transform: translateY(-2px);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px 12px 0 0;
+}
+.footer > #FooterAuthor{
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--accent);
+}
+/* Responsive #######################################  for small screens*/
+@media (max-width: 900px){
+  .nav-center{
+    grid-template-columns: 1fr;
+    gap:10px;
+    justify-items:center;
+  }
+
+}
+/* the grid style and sections  and main*/
+.section{padding:34px 0}
+.grid{display:grid; gap:16px}
+main{flex:1}
+main.container{display:flex; flex-direction:column}
+/* ######################################## */

@@ -1,0 +1,84 @@
+/* Forms + inputs (booking/contact/about/admin/car-details) */
+/* this is for the form container */
+.form-wrap{
+    width:min(600px, 100%);
+  margin:0 auto;
+}
+.form-card{
+  background: rgba(18,26,51,.72);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  padding:18px;
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.form-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 24px 65px rgba(0,0,0,.55);
+  border-color: rgba(255,255,255,.16);
+}
+
+.form-grid{
+  display:grid;
+  grid-template-columns: repeat(2,1fr);
+  gap:12px;
+}
+label{
+  display:block;
+  font-size:13px;
+  color: var(--muted);
+  margin-bottom:6px;
+
+}
+input, select, textarea{
+  width:100%;
+  padding:12px 12px;
+  border-radius: 14px;
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  color: var(--text);
+  /* outline:none; */
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+input:focus, select:focus, textarea:focus{
+  border-color: rgba(0,193,148,.45);
+  box-shadow:
+    0 0 0 4px rgba(0,193,148,.12),
+    0 0 0 1px rgba(0,193,148,.18);
+  background: rgba(241, 233, 233, 0.04);
+}
+textarea{
+  min-height:120px;
+  /* the user can only resize vertically */
+  resize: vertical;
+}
+input::placeholder, textarea::placeholder{
+  color: rgba(142,160,198,.75);
+}
+.form-actions{
+  margin-top:14px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+/* responsive  */
+@media (max-width: 980px){
+  .form-grid{grid-template-columns:1fr}
+}
+/* these are for map and the status in about us page */
+.map-embed{
+  width:100%;
+  height:320px;
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(255,255,255,.03);
+}
+
+.status{
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  color: var(--muted);
+  font-size:12px;
+}

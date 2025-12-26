@@ -1,0 +1,40 @@
+.search-bar{
+  display:grid;
+  grid-template-columns: 1fr 200px 200px 140px;
+  gap:12px;
+  background: rgba(18,26,51,.75);
+  border:1px solid var(--border);
+  padding:14px;
+  border-radius:18px;
+  box-shadow: var(--shadow);
+  margin-bottom:18px;
+}
+.search-bar input,.search-bar select{
+  height:48px;
+  width:100%;
+  padding:12px 12px;
+  border-radius: 14px;
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  color: var(--text);
+  outline:none;
+}
+  .search-bar select option{
+    background: var(--bg);
+    color: var(--text);
+    border: 10px solid var(--border);
+    border-radius: 12px;
+
+  }
+  .search-bar input::placeholder{
+  color: rgba(142,160,198,.75);
+}
+.search-bar button{
+  color: #000;
+}
+/* Responsive styles */
+
+@media (max-width: 980px){
+  .search-bar{grid-template-columns:1fr}
+}
+
