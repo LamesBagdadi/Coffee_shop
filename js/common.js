@@ -1,5 +1,5 @@
  (function() {
-     "use strict";
+
  const BASE_CARS = [
     {
       id: "corolla-2023",
@@ -181,13 +181,31 @@
  ]
  window.CarRent = window.CarRent || {};
 
-window.CarRent.setSelectedCarId = function(id) {
+window.CarRent.setSelectedCarId = 
+function(id) {
   localStorage.setItem("selectedCarId", id);
 };
 
-window.CarRent.getSelectedCarId = function() {
+window.CarRent.getSelectedCarId = 
+function() {
   return localStorage.getItem("selectedCarId");
 };
+
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href]');
+  if (!link) return;
+
+  const href = String(link.getAttribute("href") || "");
+  if (!href.includes("car-details.html") && !href.includes("booking.html")) return;
+
+  const holder = link.closest("[data-car-id]");
+  if (!holder) return;
+
+  const carId = holder.getAttribute("data-car-id");
+  if (!carId) return;
+
+  window.CarRent.setSelectedCarId(carId);
+});
 
 window.BASE_CARS  = BASE_CARS;
 })();

@@ -7,9 +7,10 @@
   function buildCard(car) {
     const article = document.createElement("article");
     article.className = "card reveal";
+    article.setAttribute("data-car-id", car.id);
     article.innerHTML = `
       <div class="card-img">
-        <img src="${car.img}" alt="${car.name}" loading="lazy" decoding="async">
+        <img src="${car.img}" alt="${car.name}" >
       </div>
       <div class="card-body">
         <div class="card-title">
@@ -24,7 +25,7 @@
         <div class="price">${car.pricePerDay} <small>د.ل / يوم</small></div>
         <div class="card-actions">
           <a class="btn btn-primary" href="booking.html">احجز الآن</a>
-          <a class="btn" href="car-details.html" onclick="setSelectedCar('${car.id}')">عرض التفاصيل</a>
+          <a class="btn" href="car-details.html">عرض التفاصيل</a>
         </div>
       </div>
     `;

@@ -3,3 +3,6 @@
 .space{
   flex-grow:1;
 }
+.option-item{
+  background-color: var(--bg);
+}
